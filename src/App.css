@@ -1,0 +1,180 @@
+/* ===== Base: teléfono (mobile first) ===== */
+:root {
+  --fondo: #ffffff;
+  --texto: #1f2933;
+  --fondo-header: #1e3a5f;
+  --texto-header: #ffffff;
+  --fondo-tarjeta: #f1f5f9;
+  --fondo-aside: #e8eef5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Header */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--fondo-header);
+  color: var(--texto-header);
+}
+
+.titulo-sitio {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw + 0.5rem, 2.75rem);
+}
+
+.btn-menu {
+  font-size: 1.5rem;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  color: inherit;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+/* Menú oculto en teléfono */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  background: var(--fondo-header);
+  padding: 0.5rem 1rem 1rem;
+}
+
+.nav--abierto {
+  display: flex;
+}
+
+.nav a {
+  color: var(--texto-header);
+  text-decoration: none;
+  padding: 0.75rem 0;
+}
+
+/* Contenido */
+.contenedor {
+  padding: 1rem;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.columnas__secundaria {
+  background: var(--fondo-aside);
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Galería */
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background: var(--fondo-tarjeta);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.tarjeta img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tarjeta__texto {
+  padding: 1rem;
+}
+
+.tarjeta__texto h3 {
+  margin: 0 0 0.5rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--fondo-header);
+  color: var(--texto-header);
+}
+
+/* ===== Tableta ===== */
+@media (min-width: 640px) {
+  .header {
+    background: #2d5a8c; /* cambio de color del encabezado */
+  }
+
+  .btn-menu {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== Computadora ===== */
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .contenedor {
+    max-width: 75rem;
+    margin: 0 auto;
+  }
+
+  .columnas {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Modo oscuro ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #121820;
+    --texto: #e6edf3;
+    --fondo-header: #0d2038;
+    --fondo-tarjeta: #1c2530;
+    --fondo-aside: #1a2330;
+  }
+}
